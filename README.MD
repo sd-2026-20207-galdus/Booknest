@@ -55,8 +55,6 @@ To meet the one-hour constraint, we used **AI assistance** to accelerate front-e
 - **Vanilla JavaScript** (lightweight UI interactions: logo image fallback, exclusive dropdown handling, smooth scroll to advanced search, and favourites counter)
 - **Google Fonts:** *DM Sans* and *Playfair Display*
 
-No backend services, frameworks or databases were used, as the assignment focused on interface design, information architecture and front-end user experience rather than full e-commerce logic.
-
 ---
 
 ---
