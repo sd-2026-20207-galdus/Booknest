@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Booknest mette in contatto collezionisti e librerie indipendenti.">
+    <title>Booknest — Libri da trovare, storie da custodire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="utility-bar">
+            <a class="brand" href="#home" aria-label="Booknest, home">
+                <span class="brand-mark">b<span>n</span></span>
+                <span>booknest</span>
+            </a>
+
+            <form class="search" role="search" action="#catalogo">
+                <label class="sr-only" for="search">Cerca un libro, un autore o una libreria</label>
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="search" type="search" placeholder="Un titolo, un autore, un’edizione…">
+                <button class="filter-button" type="button">Ricerca avanzata <span>⌄</span></button>
+                <button class="search-submit" type="submit" aria-label="Cerca">→</button>
+            </form>
+
+            <div class="header-actions">
+                <button class="text-action" type="button">IT <span>⌄</span></button>
+                <a class="text-action account" href="#account">Account</a>
+                <a class="cart" href="#carrello" aria-label="Carrello, 0 articoli">♧<span
+                        class="cart-count">0</span></a>
+            </div>
+        </div>
+
+        <nav class="accordion-nav" aria-label="Navigazione principale">
+            <details class="nav-group">
+                <summary>Scopri</summary>
+                <div class="dropdown">
+                    <a href="#novita">Novità e ultimi arrivi</a>
+                    <a href="#genere">Per genere</a>
+                    <a href="#autore">Per autore e editore</a>
+                    <a href="#bestseller">Bestseller</a>
+                    <a href="#offerte">Offerte e promozioni</a>
+                </div>
+            </details>
+
+            <details class="nav-group">
+                <summary>Collezionismo</summary>
+                <div class="dropdown">
+                    <a href="#prime-edizioni">Prime edizioni</a>
+                    <a href="#edizioni-lim">Edizioni limitate</a>
+                    <a href="#rari">Libri antichi e rari</a>
+                    <a href="#firmati">Libri firmati e con dedica</a>
+                    <a href="#guida">Guida al collezionista</a>
+                </div>
+            </details>
+
+            <details class="nav-group">
+                <summary>Chi siamo</summary>
+                <div class="dropdown">
+                    <a href="#team">Bio team</a>
+                    <a href="#mission">Mission</a>
+                </div>
+            </details>
+
+            <details class="nav-group">
+                <summary>Blog</summary>
+                <div class="dropdown">
+                    <a href="#articoli">Articoli</a>
+                    <a href="#recensioni">Recensioni</a>
+                    <a href="#novita-blog">Novità dal mondo dei libri</a>
+                </div>
+            </details>
+
+            <details class="nav-group">
+                <summary>Community</summary>
+                <div class="dropdown">
+                    <a href="#forum">Forum e discussioni</a>
+                    <a href="#recensioni-lettori">Recensioni dei lettori</a>
+                    <a href="#valutazioni">Valutazione collezioni</a>
+                </div>
+            </details>
+
+            <details class="nav-group">
+                <summary>Eventi</summary>
+                <div class="dropdown">
+                    <a href="#programma">Eventi in programma</a>
+                    <a href="#incontri">Incontri con l’autore</a>
+                    <a href="#aste">Aste e fiere</a>
+                </div>
+            </details>
+
+            <details class="nav-group">
+                <summary>Contatti</summary>
+                <div class="dropdown">
+                    <a href="#scrivici">Scrivici</a>
+                    <a href="#assistenza">Assistenza clienti</a>
+                    <a href="#collaborazioni">Collaborazioni</a>
+                    <a href="#newsletter">Newsletter</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main id="home">
+        <section class="hero" id="scopri">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="eyebrow-line"></span> Un mondo di storie, da collezionare</span>
+                <h1>Il libro che cerchi.<br><em>La storia che ti trova.</em></h1>
+                <p>
+                    Booknest mette in contatto chi ama i libri con le librerie che li custodiscono.
+                    Scopri edizioni rare, incontra librai indipendenti e trova il prossimo tesoro
+                    della tua collezione.
+                </p>
+                <div class="hero-buttons">
+                    <a class="button button-dark" href="#catalogo">Esplora i libri <span>↗</span></a>
+                    <a class="button button-light" href="#librerie">Scopri le librerie</a>
+                </div>
+                <div class="hero-note">
+                    <span class="note-icon">✳</span>
+                    <span>Libri speciali, persone appassionate.<br><strong>Un posto solo per chi ama
+                            cercare.</strong></span>
+                </div>
+            </div>
+
+            <div class="hero-art" aria-label="Illustrazione decorativa di libri da collezione">
+                <div class="art-halo"></div>
+                <div class="sun-stamp">STORIE<br>DA CUSTODIRE<br><span>✳</span></div>
+                <div class="book book-one"><i></i><b>IL GIARDINO<br>SEGRETO</b><small>FRANCES H. BURNETT</small></div>
+                <div class="book book-two"><i></i><b>ATLANTE<br>DELLE MERAVIGLIE</b><small>EDIZIONE DEL 1924</small>
+                </div>
+                <div class="book book-three"><i></i><b>POESIE<br>SCELTE</b><small>RACCOLTA RARA · 1951</small></div>
+                <div class="spark spark-one">✳</div>
+                <div class="spark spark-two">✦</div>
+                <div class="art-caption">Ogni libro ha una storia.<br>La prossima può essere la tua.</div>
+            </div>
+        </section>
+
+        <section class="quick-links" aria-label="Esplora Booknest">
+            <a href="#prime-edizioni">
+                <span class="quick-icon">✳</span>
+                <span><b>Prime edizioni</b><small>Per chi cerca l’originale</small></span>
+                <i>↗</i>
+            </a>
+            <a href="#librerie">
+                <span class="quick-icon">⌂</span>
+                <span><b>Librerie indipendenti</b><small>Incontra chi ama i libri</small></span>
+                <i>↗</i>
+            </a>
+            <a href="#eventi">
+                <span class="quick-icon">◷</span>
+                <span><b>Eventi e fiere</b><small>Le storie si incontrano</small></span>
+                <i>↗</i>
+            </a>
+            <a href="#quiz">
+                <span class="quick-icon">☼</span>
+                <span><b>Quiz: trova il tuo libro</b><small>Lasciati sorprendere</small></span>
+                <i>↗</i>
+            </a>
+        </section>
+
+        <section class="featured" id="catalogo">
+            <div>
+                <span class="eyebrow"><span class="eyebrow-line"></span> Una passione senza fine</span>
+                <h2>Il piacere di <em>trovare.</em></h2>
+            </div>
+            <p>Dalla prima edizione introvabile alla libreria dietro l’angolo: comincia da qui la tua prossima scoperta.
+            </p>
+            <a class="all-link" href="#novita">Sfoglia il catalogo <span>↗</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contatti">
+        <a class="brand footer-brand" href="#home">
+            <span class="brand-mark">b<span>n</span></span><span>booknest</span>
+        </a>
+        <p>Un nido per chi ama i libri.</p>
+        <div class="footer-links">
+            <a href="#chi-siamo">Chi siamo</a>
+            <a href="#librerie">Per le librerie</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#scrivici">Contatti</a>
+        </div>
+        <small>© 2026 Booknest</small>
+    </footer>
+</body>
+
+</html>
