@@ -4,44 +4,73 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Booknest mette in contatto collezionisti e librerie indipendenti.">
+    <meta name="description"
+        content="Booknest mette in contatto collezionisti e librerie indipendenti per comprare e vendere libri.">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="data:,">
     <title>Booknest — Libri da trovare, storie da custodire</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
     <header class="site-header">
         <div class="utility-bar">
             <a class="brand" href="#home" aria-label="BookNest, home">
-                <img class="brand-logo" src="image.png" alt="BookNest — libri da scoprire">
+                <span class="brand-logo-wrap">
+                    <img class="brand-logo" src="image.png" alt="BookNest — libri da scoprire">
+                    <span class="brand-fallback" aria-hidden="true">
+                        <span class="brand-mark">b<span>n</span></span>
+                        <span class="brand-name">booknest<small>Libri da scoprire</small></span>
+                    </span>
+                </span>
             </a>
 
-
-
             <form class="search" role="search" action="#catalogo">
-                <label class="sr-only" for="search">Cerca un libro, un autore o una libreria</label>
-                <span class="search-icon" aria-hidden="true">⌕</span>
-                <input id="search" type="search" placeholder="Un titolo, un autore, un’edizione…">
-                <button class="filter-button" type="button">Ricerca avanzata <span>⌄</span></button>
+                <label class="sr-only" for="search">Cerca un libro, un autore, un ISBN o una libreria</label>
+                <span class="search-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.8-3.8" />
+                    </svg>
+                </span>
+                <input id="search" type="search" placeholder="Un titolo, un autore, un ISBN, un’edizione…">
+                <button class="filter-button" type="button" id="open-advanced">
+                    Ricerca avanzata <span aria-hidden="true">⌄</span>
+                </button>
                 <button class="search-submit" type="submit" aria-label="Cerca">→</button>
             </form>
 
             <div class="header-actions">
-                <button class="text-action" type="button">IT <span>⌄</span></button>
+                <a class="sell-cta" href="#vendi">Vendi un libro</a>
+                <a class="text-action" href="#preferiti" aria-label="I tuoi preferiti">
+                    ♡ Preferiti <span class="fav-count" id="fav-count">0</span>
+                </a>
+                <button class="text-action" type="button">
+                    IT · EUR <span aria-hidden="true">⌄</span>
+                </button>
                 <a class="text-action account" href="#account">Account</a>
                 <a class="cart" href="#carrello" aria-label="Carrello, 0 articoli">
-                    🛒<span class="cart-count">0</span>
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.6" />
+                        <circle cx="17" cy="20" r="1.6" />
+                        <path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6" />
+                    </svg>
+                    <span class="cart-count">0</span>
                 </a>
             </div>
         </div>
 
         <nav class="accordion-nav" aria-label="Navigazione principale">
             <a class="nav-home" href="#home">Home</a>
+
             <details class="nav-group">
                 <summary>Scopri</summary>
                 <div class="dropdown">
@@ -50,6 +79,7 @@
                     <a href="#autore">Per autore e editore</a>
                     <a href="#bestseller">Bestseller</a>
                     <a href="#offerte">Offerte e promozioni</a>
+                    <a href="#quiz">Quiz: trova il tuo libro<small>Lasciati sorprendere</small></a>
                 </div>
             </details>
 
@@ -61,6 +91,16 @@
                     <a href="#rari">Libri antichi e rari</a>
                     <a href="#firmati">Libri firmati e con dedica</a>
                     <a href="#guida">Guida al collezionista</a>
+                </div>
+            </details>
+
+            <details class="nav-group nav-highlight">
+                <summary>Vendi</summary>
+                <div class="dropdown">
+                    <a href="#vendi">Vendi un libro<small>Pubblicazione gratuita, paghi solo se vendi</small></a>
+                    <a href="#come-funziona">Come vendere<small>Dall’annuncio alla consegna protetta</small></a>
+                    <a href="#cerco">Richieste della community<small>Chi sta cercando cosa, adesso</small></a>
+                    <a href="#commissioni">Commissioni e protezione</a>
                 </div>
             </details>
 
@@ -84,6 +124,9 @@
             <details class="nav-group">
                 <summary>Community</summary>
                 <div class="dropdown">
+                    <a href="#community">Collezionisti</a>
+                    <a href="#librerie">Librerie indipendenti</a>
+                    <a href="#cerco">Cerco questo libro</a>
                     <a href="#forum">Forum e discussioni</a>
                     <a href="#recensioni-lettori">Recensioni dei lettori</a>
                     <a href="#valutazioni">Valutazione collezioni</a>
@@ -114,41 +157,80 @@
     <main id="home">
 
         <section class="advanced-search" aria-labelledby="search-title">
-            <div class="section-heading">
-                <span class="section-eyebrow">La tua prossima scoperta</span>
-                <h2 id="search-title">Cerca un libro</h2>
-                <p>Trova un titolo, un’edizione rara o una libreria vicino a te.</p>
+            <div class="advanced-search-inner">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">La tua prossima scoperta</span>
+                        <h2 id="search-title">Cerca un libro</h2>
+                    </div>
+                    <p>Trova un titolo, un’edizione rara o una libreria vicino a te —<br>e confronta copie, condizioni e
+                        prezzi.</p>
+                </div>
+
+                <form class="advanced-search-form" action="#catalogo">
+                    <label>
+                        Titolo o parole chiave
+                        <input type="search" name="q" id="adv-q" placeholder="Es. Il giardino segreto">
+                    </label>
+                    <label>
+                        Autore
+                        <input type="text" name="autore" placeholder="Es. Frances H. Burnett">
+                    </label>
+                    <label>
+                        ISBN
+                        <input type="text" name="isbn" inputmode="numeric" placeholder="Es. 9788806…">
+                    </label>
+                    <label>
+                        Categoria
+                        <select name="categoria">
+                            <option value="">Tutte le categorie</option>
+                            <optgroup label="Collezionismo">
+                                <option>Prime edizioni</option>
+                                <option>Libri antichi e rari</option>
+                                <option>Edizioni limitate</option>
+                                <option>Libri firmati</option>
+                                <option>Fuori catalogo</option>
+                            </optgroup>
+                            <optgroup label="Generi">
+                                <option>Narrativa</option>
+                                <option>Poesia</option>
+                                <option>Gialli e thriller</option>
+                                <option>Fantascienza e fantasy</option>
+                                <option>Storia e biografie</option>
+                                <option>Arte e illustrati</option>
+                                <option>Libri per ragazzi</option>
+                            </optgroup>
+                        </select>
+                    </label>
+                    <label>
+                        Libreria o città
+                        <input type="text" name="luogo" placeholder="Es. Firenze">
+                    </label>
+                    <label>
+                        Condizione
+                        <select name="condizione">
+                            <option value="">Qualsiasi condizione</option>
+                            <option>Come nuovo</option>
+                            <option>Ottima</option>
+                            <option>Buona</option>
+                            <option>Accettabile</option>
+                        </select>
+                    </label>
+                    <label>
+                        Prezzo massimo (€)
+                        <input type="number" name="prezzo-max" min="0" step="1" placeholder="Es. 50">
+                    </label>
+
+                    <div class="search-form-row">
+                        <label class="verified-check">
+                            <input type="checkbox" name="venditori-verificati" checked>
+                            Mostra solo copie di venditori verificati
+                        </label>
+                        <span class="hint">Ogni copia dichiara condizione, anno e venditore.</span>
+                        <button type="submit">Cerca libri <span aria-hidden="true">→</span></button>
+                    </div>
+                </form>
             </div>
-
-            <form class="advanced-search-form" action="#catalogo">
-                <label>
-                    Titolo o parole chiave
-                    <input type="search" name="q" placeholder="Es. Il giardino segreto">
-                </label>
-
-                <label>
-                    Autore
-                    <input type="text" name="autore" placeholder="Es. Frances H. Burnett">
-                </label>
-
-                <label>
-                    Categoria
-                    <select name="categoria">
-                        <option value="">Tutte le categorie</option>
-                        <option>Prime edizioni</option>
-                        <option>Libri antichi e rari</option>
-                        <option>Edizioni limitate</option>
-                        <option>Libri firmati</option>
-                    </select>
-                </label>
-
-                <label>
-                    Libreria o città
-                    <input type="text" name="luogo" placeholder="Es. Firenze">
-                </label>
-
-                <button type="submit">Cerca libri <span>→</span></button>
-            </form>
         </section>
 
         <section class="hero" id="scopri">
@@ -156,121 +238,326 @@
                 <span class="eyebrow"><span class="eyebrow-line"></span> Un mondo di storie, da collezionare</span>
                 <h1>Il libro che cerchi.<br><em>La storia che ti trova.</em></h1>
                 <p>
-                    Booknest mette in contatto chi ama i libri con le librerie che li custodiscono.
-                    Scopri edizioni rare, incontra librai indipendenti e trova il prossimo tesoro
-                    della tua collezione.
+                    Booknest mette in contatto <strong>collezionisti e librerie indipendenti</strong>:
+                    qui puoi <strong>comprare e vendere</strong> edizioni rare e libri speciali,
+                    con pagamenti protetti e venditori verificati.
                 </p>
                 <div class="hero-buttons">
-                    <a class="button button-dark" href="#catalogo">Esplora i libri <span>↗</span></a>
-                    <a class="button button-light" href="#librerie">Scopri le librerie</a>
+                    <a class="button button-dark" href="#catalogo">Esplora i libri <span aria-hidden="true">↗</span></a>
+                    <a class="button button-light" href="#vendi">Vendi un libro</a>
                 </div>
+                <p class="hero-libraries">Cerchi una libreria? <a href="#librerie">Scopri le librerie indipendenti →</a>
+                </p>
                 <div class="hero-note">
-                    <span class="note-icon">✳</span>
+                    <span class="note-icon" aria-hidden="true">✳</span>
                     <span>Libri speciali, persone appassionate.<br><strong>Un posto solo per chi ama
                             cercare.</strong></span>
                 </div>
             </div>
 
-            <div class="hero-art" aria-label="Illustrazione decorativa di libri da collezione">
-                <div class="art-halo"></div>
-                <div class="sun-stamp">STORIE<br>DA CUSTODIRE<br><span>✳</span></div>
-                <div class="book book-one"><i></i><b>IL GIARDINO<br>SEGRETO</b><small>FRANCES H. BURNETT</small></div>
-                <div class="book book-two"><i></i><b>ATLANTE<br>DELLE MERAVIGLIE</b><small>EDIZIONE DEL 1924</small>
+            <aside class="hero-panel" aria-labelledby="hero-panel-title">
+                <span class="home-eyebrow">Inizia da qui</span>
+                <h2 id="hero-panel-title">Tre modi per usare Booknest</h2>
+                <p>Scegli il percorso: il resto lo trovi nella community.</p>
+
+                <ul class="hero-paths">
+                    <li>
+                        <a href="#catalogo">
+                            <span class="path-icon" aria-hidden="true">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m20 20-3.8-3.8" />
+                                </svg>
+                            </span>
+                            <span>
+                                <b>Compra un libro</b>
+                                <small>Confronta copie, condizioni e prezzi.</small>
+                            </span>
+                            <span class="path-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#vendi">
+                            <span class="path-icon" aria-hidden="true">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 19V5M5 12l7-7 7 7" />
+                                </svg>
+                            </span>
+                            <span>
+                                <b>Vendi un libro</b>
+                                <small>Pubblica una copia e raggiungi chi la cerca.</small>
+                            </span>
+                            <span class="path-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#cerco">
+                            <span class="path-icon" aria-hidden="true">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 5h16M4 12h16M4 19h10" />
+                                </svg>
+                            </span>
+                            <span>
+                                <b>Cerco questo libro</b>
+                                <small>Lascia una richiesta a collezionisti e librerie.</small>
+                            </span>
+                            <span class="path-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="hero-stats" aria-label="Booknest in numeri">
+                    <div><b>420+</b><span>librerie indipendenti</span></div>
+                    <div><b>18.500</b><span>collezionisti attivi</span></div>
+                    <div><b>96.000</b><span>libri in catalogo</span></div>
                 </div>
-                <div class="book book-three"><i></i><b>POESIE<br>SCELTE</b><small>RACCOLTA RARA · 1951</small></div>
-                <div class="spark spark-one">✳</div>
-                <div class="spark spark-two">✦</div>
-                <div class="art-caption">Ogni libro ha una storia.<br>La prossima può essere la tua.</div>
-            </div>
+            </aside>
         </section>
 
         <section class="quick-links" aria-label="Esplora Booknest">
             <a href="#prime-edizioni">
-                <span class="quick-icon">✳</span>
+                <span class="quick-icon" aria-hidden="true">✳</span>
                 <span><b>Prime edizioni</b><small>Per chi cerca l’originale</small></span>
-                <i>↗</i>
+                <i aria-hidden="true">↗</i>
             </a>
             <a href="#librerie">
-                <span class="quick-icon">⌂</span>
+                <span class="quick-icon" aria-hidden="true">⌂</span>
                 <span><b>Librerie indipendenti</b><small>Incontra chi ama i libri</small></span>
-                <i>↗</i>
+                <i aria-hidden="true">↗</i>
+            </a>
+            <a href="#vendi">
+                <span class="quick-icon" aria-hidden="true">€</span>
+                <span><b>Vendi i tuoi libri</b><small>Pubblica gratis, paghi solo se vendi</small></span>
+                <i aria-hidden="true">↗</i>
             </a>
             <a href="#eventi">
-                <span class="quick-icon">◷</span>
+                <span class="quick-icon" aria-hidden="true">◷</span>
                 <span><b>Eventi e fiere</b><small>Le storie si incontrano</small></span>
-                <i>↗</i>
-            </a>
-            <a href="#quiz">
-                <span class="quick-icon">☼</span>
-                <span><b>Quiz: trova il tuo libro</b><small>Lasciati sorprendere</small></span>
-                <i>↗</i>
+                <i aria-hidden="true">↗</i>
             </a>
         </section>
+
+        <section class="trust-strip" aria-label="Perché comprare e vendere su Booknest">
+            <div class="trust-strip-inner">
+                <div class="trust-item">
+                    <span class="t-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                    </span>
+                    <span><b>Pagamenti protetti</b><small>Il denaro arriva al venditore solo a consegna
+                            avvenuta.</small></span>
+                </div>
+
+                <div class="trust-item">
+                    <span class="t-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M4 21c1.5-3.6 4.5-5.4 8-5.4s6.5 1.8 8 5.4" />
+                        </svg>
+                    </span>
+                    <span><b>Venditori verificati</b><small>Librerie e collezionisti con identità e reputazione
+                            visibili.</small></span>
+                </div>
+
+                <div class="trust-item">
+                    <span class="t-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 4h11l3 3v13H5z" />
+                            <path d="M9 12h6M9 16h6" />
+                        </svg>
+                    </span>
+                    <span><b>Condizioni dichiarate</b><small>Anno, stato e difetti di ogni copia, prima di
+                            decidere.</small></span>
+                </div>
+
+                <div class="trust-item">
+                    <span class="t-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M15.5 8.5a4.4 4.4 0 1 0 0 7M7 10.5h5M7 13.5h5" />
+                        </svg>
+                    </span>
+                    <span><b>Commissioni trasparenti</b><small>Le vedi prima di pubblicare e prima di
+                            concludere.</small></span>
+                </div>
+            </div>
+        </section>
+
         <section class="home-section" id="piu-visti">
-
-
             <div class="home-section-heading">
                 <div>
                     <span class="home-eyebrow">Tra i preferiti dei lettori</span>
                     <h2>I più visti</h2>
                 </div>
-                <a href="#catalogo">Sfoglia il catalogo <span>↗</span></a>
+                <a href="#catalogo">Sfoglia il catalogo <span aria-hidden="true">↗</span></a>
             </div>
 
             <div class="featured-books">
                 <article class="featured-book">
                     <a class="book-cover cover-forest" href="#libro-1">
+                        <span class="book-badge unique">Copia unica</span>
                         <span class="book-cover-label">Edizione speciale</span>
                         <span class="book-cover-title">Il nome<br>della rosa</span>
                         <span class="book-cover-author">Umberto Eco</span>
                     </a>
                     <h3>Il nome della rosa</h3>
-                    <p>Umberto Eco · Edizione illustrata</p>
+                    <p class="meta">Umberto Eco · Edizione illustrata · 2011</p>
+                    <p class="meta">Condizione: come nuovo, sovraccoperta integra</p>
+                    <p class="seller-line"><span aria-hidden="true">⌂</span> Libreria Il Seme, Milano <span
+                            class="verified">✓ verificata</span></p>
+                    <div class="price-row">
+                        <span class="price">48 €</span>
+                        <span class="price-note">+ spedizione protetta</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="view-copy" href="#libro-1">Vedi copia</a>
+                        <button class="fav-btn" type="button" aria-pressed="false"
+                            aria-label="Aggiungi Il nome della rosa ai preferiti">♡</button>
+                    </div>
                 </article>
 
                 <article class="featured-book">
                     <a class="book-cover cover-brown" href="#libro-2">
+                        <span class="book-badge">Prezzo trattabile</span>
                         <span class="book-cover-label">Prima edizione</span>
                         <span class="book-cover-title">Le città<br>invisibili</span>
                         <span class="book-cover-author">Italo Calvino</span>
                     </a>
                     <h3>Le città invisibili</h3>
-                    <p>Italo Calvino · Prima edizione</p>
+                    <p class="meta">Italo Calvino · Prima edizione · 1972</p>
+                    <p class="meta">Condizione: ottima, lieve ingiallimento</p>
+                    <p class="seller-line"><span aria-hidden="true">◎</span> Martina C., collezionista <span
+                            class="verified">✓ verificata</span></p>
+                    <div class="price-row">
+                        <span class="price">190 €</span>
+                        <span class="price-note">proponi un’offerta</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="view-copy" href="#libro-2">Vedi copia</a>
+                        <button class="fav-btn" type="button" aria-pressed="false"
+                            aria-label="Aggiungi Le città invisibili ai preferiti">♡</button>
+                    </div>
                 </article>
 
                 <article class="featured-book">
                     <a class="book-cover cover-beige" href="#libro-3">
+                        <span class="book-badge">Venditore verificato</span>
                         <span class="book-cover-label">Libro da collezione</span>
                         <span class="book-cover-title">Il giardino<br>segreto</span>
                         <span class="book-cover-author">Frances H. Burnett</span>
                     </a>
                     <h3>Il giardino segreto</h3>
-                    <p>Frances H. Burnett · Edizione d’epoca</p>
+                    <p class="meta">Frances H. Burnett · Edizione d’epoca · 1938</p>
+                    <p class="meta">Condizione: buona, legatura originale</p>
+                    <p class="seller-line"><span aria-hidden="true">⌂</span> Carta e Inchiostro, Lodi <span
+                            class="verified">✓ verificata</span></p>
+                    <div class="price-row">
+                        <span class="price">65 €</span>
+                        <span class="price-note">pagamento protetto</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="view-copy" href="#libro-3">Vedi copia</a>
+                        <button class="fav-btn" type="button" aria-pressed="false"
+                            aria-label="Aggiungi Il giardino segreto ai preferiti">♡</button>
+                    </div>
                 </article>
 
                 <article class="featured-book">
                     <a class="book-cover cover-charcoal" href="#libro-4">
+                        <span class="book-badge unique">Copia unica</span>
                         <span class="book-cover-label">Copia firmata</span>
                         <span class="book-cover-title">Ossi<br>di seppia</span>
                         <span class="book-cover-author">Eugenio Montale</span>
                     </a>
                     <h3>Ossi di seppia</h3>
-                    <p>Eugenio Montale · Copia firmata</p>
+                    <p class="meta">Eugenio Montale · Copia firmata · 1948</p>
+                    <p class="meta">Condizione: ottima, firma autenticata</p>
+                    <p class="seller-line"><span aria-hidden="true">◎</span> Archivio Versi, Torino <span
+                            class="verified">✓ verificato</span></p>
+                    <div class="price-row">
+                        <span class="price">420 €</span>
+                        <span class="price-note">certificato incluso</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="view-copy" href="#libro-4">Vedi copia</a>
+                        <button class="fav-btn" type="button" aria-pressed="false"
+                            aria-label="Aggiungi Ossi di seppia ai preferiti">♡</button>
+                    </div>
                 </article>
             </div>
         </section>
 
-        <section class="booknest-pick">
-            <div>
-                <span class="home-eyebrow">La scelta di Booknest</span>
-                <h2>Storie che meritano<br>un posto in libreria.</h2>
-                <p>Prime edizioni, volumi fuori catalogo e libri speciali selezionati per chi ama collezionare.</p>
-                <a class="home-button" href="#collezionismo">Scopri la selezione <span>↗</span></a>
-            </div>
+        <section class="how-it-works" id="come-funziona" aria-labelledby="how-title">
+            <div class="how-inner">
+                <span class="home-eyebrow">Compra · Vendi</span>
+                <h2 id="how-title">Come funziona Booknest</h2>
+                <p class="lede">Un unico posto dove collezionisti e librerie si incontrano: la community propone,
+                    Booknest protegge la transazione.</p>
 
-            <div class="pick-note">
-                <span>BN</span>
-                <p>Ogni libro custodisce una storia. Trova la prossima nella selezione Booknest.</p>
+                <div class="how-steps">
+                    <article class="how-step">
+                        <span class="step-num" aria-hidden="true">1</span>
+                        <h3>Cerca e confronta</h3>
+                        <p>Trova ogni copia disponibile dello stesso titolo e confronta prezzo, anno, condizione e
+                            reputazione di chi la vende.</p>
+                        <a href="#catalogo">Cerca nel catalogo →</a>
+                    </article>
+
+                    <article class="how-step">
+                        <span class="step-num" aria-hidden="true">2</span>
+                        <h3>Vendi un libro</h3>
+                        <p>Pubblica gratis i libri della tua collezione e raggiungi collezionisti e librerie che li
+                            stanno cercando.</p>
+                        <a href="#vendi">Pubblica un libro →</a>
+                    </article>
+
+                    <article class="how-step">
+                        <span class="step-num" aria-hidden="true">3</span>
+                        <h3>Concludi in sicurezza</h3>
+                        <p>Paghi dentro Booknest e il venditore riceve il denaro solo dopo la consegna. Messaggi e
+                            spedizione restano tracciati.</p>
+                        <a href="#commissioni">Protezione acquisti →</a>
+                    </article>
+                </div>
+
+                <p class="commission-note" id="commissioni">
+                    <b>Commissioni, senza sorprese.</b>
+                    <span>La pubblicazione è gratuita: Booknest trattiene una commissione solo quando vendi, e la vedi
+                        calcolata prima di confermare. Nessun costo di pubblicazione, nessun abbonamento
+                        obbligatorio.</span>
+                </p>
+            </div>
+        </section>
+
+        <section class="booknest-pick">
+            <div class="pick-inner">
+                <div>
+                    <span class="home-eyebrow">La scelta di Booknest</span>
+                    <h2>Storie che meritano<br>un posto in libreria.</h2>
+                    <p>Prime edizioni, volumi fuori catalogo e libri speciali selezionati per chi ama collezionare —
+                        ogni copia con venditore, condizione e prezzo in chiaro.</p>
+                    <a class="home-button" href="#collezionismo">Scopri la selezione <span
+                            aria-hidden="true">↗</span></a>
+                </div>
+
+                <div class="pick-note">
+                    <span aria-hidden="true">BN</span>
+                    <p>Ogni libro custodisce una storia. Trova la prossima nella selezione Booknest.</p>
+                    <ul class="pick-list">
+                        <li><span>Fuori catalogo, da 12 copie</span><b>da 18 €</b></li>
+                        <li><span>Firmati con verifica, 340 copie</span><b>da 45 €</b></li>
+                        <li><span>Nuove copie pubblicate questa settimana</span><em>1.280 libri</em></li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -282,25 +569,111 @@
                 </div>
             </div>
 
-            <div class="collection-links">
+            <div class="collection-links" id="collezionismo">
                 <a href="#prime-edizioni">
-                    <span>01</span>
+                    <span>01</span><b aria-hidden="true">↗</b>
                     <h3>Prime edizioni</h3>
                     <p>Le prime stampe di storie indimenticabili.</p>
-                    <b>↗</b>
+                    <small>2.340 copie in vendita</small>
                 </a>
                 <a href="#rari">
-                    <span>02</span>
+                    <span>02</span><b aria-hidden="true">↗</b>
                     <h3>Libri antichi e rari</h3>
                     <p>Volumi preziosi da scoprire e custodire.</p>
-                    <b>↗</b>
+                    <small>890 copie da librerie verificate</small>
                 </a>
                 <a href="#firmati">
-                    <span>03</span>
+                    <span>03</span><b aria-hidden="true">↗</b>
                     <h3>Firmati e con dedica</h3>
                     <p>Un incontro speciale tra autore e lettore.</p>
-                    <b>↗</b>
+                    <small>340 copie con firma verificata</small>
                 </a>
+            </div>
+        </section>
+
+        <section class="community-section" id="community" aria-labelledby="community-title">
+            <div class="home-section-heading">
+                <div>
+                    <span class="home-eyebrow">La community</span>
+                    <h2 id="community-title">Collezionisti e librerie, faccia a faccia</h2>
+                </div>
+                <a href="#community">Tutti i profili <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="community-grid">
+                <div class="profile-cards">
+                    <article class="profile-card">
+                        <span class="avatar a1" aria-hidden="true">S</span>
+                        <span class="profile-kind">Libreria indipendente</span>
+                        <h3>Libreria Il Seme</h3>
+                        <p class="place">Milano · dal 1987</p>
+                        <p class="spec">Prime edizioni italiane del Novecento e narrativa illustrata.</p>
+                        <p class="stars" aria-label="Valutazione 4,9 su 5">
+                            ★★★★★ <span style="color:var(--brown-soft);letter-spacing:0">4,9</span>
+                        </p>
+                        <div class="profile-stats">
+                            <span><b>312</b>vendite</span>
+                            <span><b>48</b>recensioni</span>
+                            <span><b>1.140</b>libri</span>
+                        </div>
+                        <a class="profile-cta" href="#librerie">Visita la libreria</a>
+                    </article>
+
+                    <article class="profile-card">
+                        <span class="avatar a2" aria-hidden="true">M</span>
+                        <span class="profile-kind">Collezionista</span>
+                        <h3>Martina C.</h3>
+                        <p class="place">Bologna · membro dal 2023</p>
+                        <p class="spec">Poesia del Novecento e prime edizioni Calvino. Risponde entro un giorno.</p>
+                        <p class="stars" aria-label="Valutazione 5 su 5">
+                            ★★★★★ <span style="color:var(--brown-soft);letter-spacing:0">5,0</span>
+                        </p>
+                        <div class="profile-stats">
+                            <span><b>86</b>vendite</span>
+                            <span><b>37</b>recensioni</span>
+                            <span><b>214</b>libri</span>
+                        </div>
+                        <a class="profile-cta" href="#community">Vedi la collezione</a>
+                    </article>
+
+                    <article class="profile-card">
+                        <span class="avatar a3" aria-hidden="true">C</span>
+                        <span class="profile-kind">Libreria indipendente</span>
+                        <h3>Carta e Inchiostro</h3>
+                        <p class="place">Lodi · dal 2004</p>
+                        <p class="spec">Libri per ragazzi d’epoca, albi illustrati e fuori catalogo.</p>
+                        <p class="stars" aria-label="Valutazione 4,8 su 5">
+                            ★★★★★ <span style="color:var(--brown-soft);letter-spacing:0">4,8</span>
+                        </p>
+                        <div class="profile-stats">
+                            <span><b>198</b>vendite</span>
+                            <span><b>61</b>recensioni</span>
+                            <span><b>760</b>libri</span>
+                        </div>
+                        <a class="profile-cta" href="#librerie">Visita la libreria</a>
+                    </article>
+                </div>
+
+                <aside class="wanted-panel" id="cerco" aria-labelledby="wanted-title">
+                    <span class="home-eyebrow">Bacheca della community</span>
+                    <h3 id="wanted-title">Cerco questo libro</h3>
+                    <p>Non trovi una copia? Pubblica la richiesta: chi ce l’ha può proporti la sua copia in vendita.</p>
+                    <ul class="wanted-list">
+                        <li>
+                            <b>Il barone rampante — prima edizione</b>
+                            <span>Cerca <em>Luca R.</em> · pronto all’acquisto · 2 ore fa</span>
+                        </li>
+                        <li>
+                            <b>Le avventure di Pinocchio, illustrato 1911</b>
+                            <span>Cerca <em>Libreria Il Seme</em> · per un cliente · ieri</span>
+                        </li>
+                        <li>
+                            <b>Poesie di Alda Merini, edizione firmata</b>
+                            <span>Cerca <em>Giulia T.</em> · budget dichiarato · ieri</span>
+                        </li>
+                    </ul>
+                    <a class="home-button" href="#cerco">Pubblica una richiesta <span aria-hidden="true">↗</span></a>
+                </aside>
             </div>
         </section>
 
@@ -310,26 +683,24 @@
                     <span class="home-eyebrow">Dal blog</span>
                     <h2>Storie da leggere</h2>
                 </div>
-                <a href="#articoli">Tutti gli articoli <span>↗</span></a>
+                <a href="#articoli">Tutti gli articoli <span aria-hidden="true">↗</span></a>
             </div>
 
             <div class="blog-cards">
                 <article>
-                    <div class="blog-card-image blog-image-one">GUIDA</div>
+                    <div class="blog-card-image blog-image-one" aria-hidden="true">GUIDA</div>
                     <span>Collezionismo · 5 min di lettura</span>
                     <h3><a href="#articolo-1">Come riconoscere una prima edizione</a></h3>
                     <p>Gli indizi da cercare quando hai tra le mani un libro speciale.</p>
                 </article>
-
                 <article>
-                    <div class="blog-card-image blog-image-two">LIBRERIE</div>
+                    <div class="blog-card-image blog-image-two" aria-hidden="true">LIBRERIE</div>
                     <span>Incontri · 4 min di lettura</span>
                     <h3><a href="#articolo-2">Dentro una libreria di libri rari</a></h3>
                     <p>Un viaggio tra scaffali, storie e passioni da condividere.</p>
                 </article>
-
                 <article>
-                    <div class="blog-card-image blog-image-three">CONSIGLI</div>
+                    <div class="blog-card-image blog-image-three" aria-hidden="true">CONSIGLI</div>
                     <span>Letture · 6 min di lettura</span>
                     <h3><a href="#articolo-3">Libri da riscoprire e collezionare</a></h3>
                     <p>Autori e volumi che aspettano solo di essere ritrovati.</p>
@@ -338,55 +709,150 @@
         </section>
 
         <section class="bookshops-banner" id="librerie">
-            <div>
-                <span class="home-eyebrow">Persone appassionate</span>
-                <h2>Scopri le librerie indipendenti</h2>
-                <p>Incontra i librai, esplora i loro scaffali e trova il prossimo libro da aggiungere alla tua
-                    collezione.</p>
+            <div class="bookshops-inner">
+                <div>
+                    <span class="home-eyebrow">Persone appassionate</span>
+                    <h2>Scopri le librerie indipendenti</h2>
+                    <p>Incontra i librai, esplora i loro scaffali e trova il prossimo libro da aggiungere alla tua
+                        collezione. Ogni libreria è verificata e risponde direttamente in chat.</p>
+                    <a class="home-button" href="#librerie-indipendenti">Esplora le librerie <span
+                            aria-hidden="true">↗</span></a>
+                </div>
+                <div class="shop-stats" aria-label="Booknest in numeri">
+                    <div><b>420+</b><span>librerie indipendenti</span></div>
+                    <div><b>18.500</b><span>collezionisti attivi</span></div>
+                    <div><b>96.000</b><span>libri in vendita</span></div>
+                </div>
             </div>
-            <a class="home-button" href="#librerie-indipendenti">Esplora le librerie <span>↗</span></a>
+        </section>
+
+        <section class="seller-banner" id="vendi" aria-labelledby="seller-title">
+            <div class="seller-inner">
+                <div>
+                    <span class="home-eyebrow">Per chi vende</span>
+                    <h2 id="seller-title">La tua collezione merita nuovi lettori.</h2>
+                    <p>Che tu sia un collezionista o una libreria, pubblica i tuoi libri in pochi minuti e raggiungi chi
+                        li sta cercando davvero.</p>
+                    <div class="seller-actions">
+                        <a class="home-button" href="#vendi">Pubblica un libro <span aria-hidden="true">↗</span></a>
+                        <a class="ghost" href="#commissioni">Vedi le commissioni</a>
+                    </div>
+                </div>
+
+                <ul class="seller-points">
+                    <li>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <span><strong>Pubblicazione gratuita</strong> — nessun costo per mettere in vetrina i tuoi
+                            libri.</span>
+                    </li>
+                    <li>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <span><strong>Commissione solo quando vendi</strong>, calcolata e mostrata prima che tu
+                            confermi.</span>
+                    </li>
+                    <li>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <span><strong>Richieste dei collezionisti</strong> — vedi chi cerca un titolo e proponi la tua
+                            copia in vendita.</span>
+                    </li>
+                    <li>
+                        <span class="tick" aria-hidden="true">✓</span>
+                        <span><strong>Pagamenti protetti</strong> e assistenza in caso di problemi con la
+                            consegna.</span>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <section class="home-newsletter" id="newsletter">
-            <div>
-                <span class="home-eyebrow">Una lettera per chi ama i libri</span>
-                <h2>Lasciati trovare da una nuova storia.</h2>
-                <p>Iscriviti per ricevere novità, consigli di lettura ed eventi Booknest.</p>
+            <div class="newsletter-inner">
+                <div>
+                    <span class="home-eyebrow">Una lettera per chi ama i libri</span>
+                    <h2>Lasciati trovare da una nuova storia.</h2>
+                    <p>Iscriviti per ricevere novità, consigli di lettura, nuove copie rare appena pubblicate ed eventi
+                        Booknest.</p>
+                </div>
+                <form action="#newsletter">
+                    <label class="sr-only" for="newsletter-email">La tua email</label>
+                    <input id="newsletter-email" type="email" placeholder="La tua email" required>
+                    <button type="submit">Iscriviti</button>
+                </form>
             </div>
-
-            <form action="#">
-                <label class="sr-only" for="newsletter-email">La tua email</label>
-                <input id="newsletter-email" type="email" placeholder="La tua email" required>
-                <button type="submit">Iscriviti</button>
-            </form>
         </section>
-
-
 
         <section class="featured" id="catalogo">
-            <div>
-                <span class="eyebrow"><span class="eyebrow-line"></span> Una passione senza fine</span>
-                <h2>Il piacere di <em>trovare.</em></h2>
-            </div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> Una passione senza fine</span>
+            <h2>Il piacere di <em>trovare.</em></h2>
             <p>Dalla prima edizione introvabile alla libreria dietro l’angolo: comincia da qui la tua prossima scoperta.
             </p>
-            <a class="all-link" href="#novita">Sfoglia il catalogo <span>↗</span></a>
+            <a class="all-link" href="#novita">Sfoglia il catalogo <span aria-hidden="true">↗</span></a>
         </section>
+
     </main>
 
     <footer class="site-footer" id="contatti">
-        <a class="brand footer-brand" href="#home">
-            <span class="brand-mark">b<span>n</span></span><span>booknest</span>
-        </a>
-        <p>Un nido per chi ama i libri.</p>
-        <div class="footer-links">
-            <a href="#chi-siamo">Chi siamo</a>
-            <a href="#librerie">Per le librerie</a>
-            <a href="#privacy">Privacy</a>
-            <a href="#scrivici">Contatti</a>
+        <div class="footer-inner">
+            <div class="footer-about">
+                <a class="footer-brand brand" href="#home" aria-label="BookNest, home">
+                    <span class="brand-mark" aria-hidden="true">b<span>n</span></span>
+                    <span class="brand-name">booknest<small>Libri da scoprire</small></span>
+                </a>
+                <p>Un nido per chi ama i libri. Booknest mette in contatto collezionisti e librerie indipendenti per
+                    comprare e vendere storie.</p>
+            </div>
+
+            <nav class="footer-col" aria-label="Compra">
+                <h3>Compra</h3>
+                <a href="#catalogo">Catalogo</a>
+                <a href="#prime-edizioni">Prime edizioni</a>
+                <a href="#rari">Libri antichi e rari</a>
+                <a href="#firmati">Firmati e con dedica</a>
+                <a href="#offerte">Offerte e promozioni</a>
+                <a href="#quiz">Quiz: trova il tuo libro<small>Lasciati sorprendere</small></a>
+            </nav>
+
+            <nav class="footer-col" aria-label="Vendi">
+                <h3>Vendi</h3>
+                <a href="#vendi">Vendi un libro</a>
+                <a href="#come-funziona">Come vendere</a>
+                <a href="#cerco">Cerco questo libro</a>
+                <a href="#commissioni">Commissioni</a>
+                <a href="#librerie">Per le librerie</a>
+            </nav>
+
+            <nav class="footer-col" aria-label="Community">
+                <h3>Community</h3>
+                <a href="#community">Collezionisti</a>
+                <a href="#librerie">Librerie indipendenti</a>
+                <a href="#forum">Forum e discussioni</a>
+                <a href="#eventi">Eventi e fiere</a>
+                <a href="#blog">Blog</a>
+            </nav>
+
+            <nav class="footer-col" aria-label="Aiuto">
+                <h3>Aiuto</h3>
+                <a href="#come-funziona">Come funziona</a>
+                <a href="#commissioni">Pagamenti protetti</a>
+                <a href="#assistenza">Assistenza clienti</a>
+                <a href="#scrivici">Contattaci</a>
+                <a href="#guida">Guida al collezionista</a>
+            </nav>
         </div>
-        <small>© 2026 Booknest</small>
+
+        <div class="footer-bottom">
+            <span>Un nido per chi ama i libri.</span>
+            <div class="footer-links">
+                <a href="#chi-siamo">Chi siamo</a>
+                <a href="#librerie">Per le librerie</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#scrivici">Contatti</a>
+            </div>
+            <small>© 2026 Booknest</small>
+        </div>
     </footer>
+
+    <script src="script.js"></script>
+
 </body>
 
 </html>
