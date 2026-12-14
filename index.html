@@ -111,6 +111,45 @@
     </header>
 
     <main id="home">
+
+        <section class="advanced-search" aria-labelledby="search-title">
+            <div class="section-heading">
+                <span class="section-eyebrow">La tua prossima scoperta</span>
+                <h2 id="search-title">Cerca un libro</h2>
+                <p>Trova un titolo, un’edizione rara o una libreria vicino a te.</p>
+            </div>
+
+            <form class="advanced-search-form" action="#catalogo">
+                <label>
+                    Titolo o parole chiave
+                    <input type="search" name="q" placeholder="Es. Il giardino segreto">
+                </label>
+
+                <label>
+                    Autore
+                    <input type="text" name="autore" placeholder="Es. Frances H. Burnett">
+                </label>
+
+                <label>
+                    Categoria
+                    <select name="categoria">
+                        <option value="">Tutte le categorie</option>
+                        <option>Prime edizioni</option>
+                        <option>Libri antichi e rari</option>
+                        <option>Edizioni limitate</option>
+                        <option>Libri firmati</option>
+                    </select>
+                </label>
+
+                <label>
+                    Libreria o città
+                    <input type="text" name="luogo" placeholder="Es. Firenze">
+                </label>
+
+                <button type="submit">Cerca libri <span>→</span></button>
+            </form>
+        </section>
+
         <section class="hero" id="scopri">
             <div class="hero-copy">
                 <span class="eyebrow"><span class="eyebrow-line"></span> Un mondo di storie, da collezionare</span>
